@@ -1,0 +1,32 @@
+{
+  "required_keys": ["DATABASE_URL", "SECRET_KEY", "LOG_LEVEL"],
+  "dangerous_defaults": [
+    {
+      "key": "DEBUG",
+      "values": ["true", "1", "yes"],
+      "severity": "high"
+    },
+    {
+      "key": "LOG_LEVEL",
+      "values": ["debug", "trace"],
+      "severity": "medium"
+    }
+  ],
+  "dangerous_ports": [
+    {
+      "port": 22,
+      "severity": "high",
+      "reason": "SSH should not be exposed by application images."
+    },
+    {
+      "port": 6379,
+      "severity": "high",
+      "reason": "Redis should be isolated behind private networking."
+    }
+  ],
+  "ci": {
+    "flag_write_all_permissions": true,
+    "flag_pull_request_target": true,
+    "flag_unpinned_actions": true
+  }
+}

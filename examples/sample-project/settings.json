@@ -1,0 +1,7 @@
+{
+  "service": {
+    "name": "payments",
+    "api_key": "exampleapikeyvalue1234567890"
+  },
+  "LOG_LEVEL": "debug"
+}
